@@ -1,0 +1,7 @@
+---
+apache_package: apache2
+apache_service: apache2
+
+website_title: "My Ansible Roles Project"
+website_message: "Apache successfully deployed using Ansible Roles!"
+# defaults file for roles/apache

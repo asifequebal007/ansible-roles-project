@@ -1,0 +1,25 @@
+# tasks file for roles/apache
+---
+- name: Update package repository
+  apt:
+    update_cache: yes
+
+- name: Install Apache
+  apt:
+    name: "{{ apache_package }}"
+    state: present
+
+- name: Start and enable Apache
+  service:
+    name: "{{ apache_service }}"
+    state: started
+    enabled: yes
+
+- name: Deploy custom HTML page
+  template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Apache

@@ -1,0 +1,10 @@
+---
+- name: Deploy Apache using Ansible Roles
+
+  hosts: localhost
+
+  become: yes
+
+  roles:
+    - apache
+    - mysql

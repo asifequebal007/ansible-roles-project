@@ -1,0 +1,6 @@
+---
+- name: Restart Apache
+  service:
+    name: "{{ apache_service }}"
+    state: restarted
+# handlers file for roles/apache

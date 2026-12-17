@@ -1,0 +1,38 @@
+---
+- name: Update package repository
+  apt:
+    update_cache: yes
+
+- name: Install MySQL server
+  apt:
+    name: "{{ mysql_package }}"
+    state: present
+
+- name: Install Python MySQL dependency
+  apt:
+    name: python3-pymysql
+    state: present
+
+- name: Start and enable MySQL service
+  service:
+    name: "{{ mysql_service }}"
+    state: started
+    enabled: yes
+
+- name: Create MySQL database
+  community.mysql.mysql_db:
+    name: "{{ mysql_database }}"
+    state: present
+    login_unix_socket: /var/run/mysqld/mysqld.sock
+    config_file: ""
+
+- name: Create MySQL user
+  community.mysql.mysql_user:
+    name: "{{ mysql_user }}"
+    password: "{{ mysql_password }}"
+    priv: "{{ mysql_database }}.*:ALL"
+    host: localhost
+    state: present
+    login_unix_socket: /var/run/mysqld/mysqld.sock
+    config_file: ""
+# tasks file for roles/mysql

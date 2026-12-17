@@ -1,0 +1,7 @@
+---
+mysql_package: mysql-server
+mysql_service: mysql
+
+mysql_database: devops_db
+mysql_user: devops_user
+# defaults file for roles/mysql

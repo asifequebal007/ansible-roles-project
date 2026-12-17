@@ -1,0 +1,8 @@
+# Ansible Vault password file
+.ansible_vault_pass
+
+# Ansible retry files
+*.retry
+
+# Temporary files
+*.tmp
